@@ -1,0 +1,35 @@
+# Slatehood ($SLATEHOOD): what it is and how to check every claim
+
+Slatehood is a web app on Robinhood Chain (chain id 4663). A visitor makes an agent: an AI agent with its own self-custody
+wallet. The private key is generated in the visitor's browser (crypto.getRandomValues), sealed with a passphrase
+(PBKDF2-SHA256 + AES-GCM) and stored only on that device; it is never sent to Slatehood. The agent spends only inside rules
+its owner sets (daily cap, per-action cap, allow-list), signs every transaction locally, and signs a JSON receipt (EIP-191)
+for every action. Other tools: Launch X-ray (replays a token's first hour from Robinhood Chain Transfer logs), Watch (polls
+new blocks for chosen wallets/tokens while the tab is open), Ask (Workers AI answers from data the browser gathered, optional
+voice), Autopilot (paper mode by default), Swap (LI.FI routes from the connected wallet).
+Rug Shield: before any buy of a launch (Swap into a token contract, every Autopilot buy) the agent checks X-ray facts against
+rules its owner sets (creator holding, first-2-seconds buys, creator tax, holders, top-10 share, token age) and refuses launches
+that break them; each refusal is a signed 'shield' receipt with the rule, the limit and the measured value (docs: https://slatehood.xyz/docs#shield).
+Agent on Telegram: anyone links their agent to the bot t.me/slatehood_bot from the app's Holder pass tab (one-time code, 10 min, signed by the agent); holders (1,000,000+) get signed Watch, Autopilot and Rug Shield alerts as private messages, at most 30 an hour; DM commands /myagent, /alerts on|off, /unlink (docs: https://slatehood.xyz/docs#telegram).
+
+Names on the site (film-set codenames, each next to the plain name): Agent = Lead, Ask = Prompter, Launch X-ray = Screen test, Launch Radar = Casting, Autopilot = Rolling, Watch = Monitor, Swap = Cut, Holder pass = Crew pass, Receipts = Slate log, Verify = Playback, Public agents = Credits, Docs = Call sheet; Rug Shield keeps its name.
+
+Token: $SLATEHOOD on Robinhood Chain, made on the Pons launchpad. Contract address: on the site only in the hero of https://slatehood.xyz (until it exists the hero says "CA coming soon"); officially published in three places only: that hero, the pinned post on X @slatehood and the Telegram channel t.me/slatehood.
+Holder pass: read live from the connected wallet's balance (Free 0 · Holder 1,000,000+ · Pro 5,000,000+). Nothing staked or locked. No revenue share.
+Dev and team wallets: listed with their rules at https://slatehood.xyz/token#wallets before the CA goes live.
+
+## Check it yourself
+- Verify any receipt (recover the signer, check the named transaction): https://slatehood.xyz/verify
+- Re-run a Launch X-ray on the chain, e.g. $LTNS: https://slatehood.xyz/app#xray/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9
+- Autopilot (paper mode, signed decisions on new Pons launches): https://slatehood.xyz/app#auto
+- Public agents and their signed receipts (JSON: https://slatehood.xyz/api/agents): https://slatehood.xyz/agents
+- Launch Radar, every new Pons launch live (JSON: https://slatehood.xyz/api/pons/radar): https://slatehood.xyz/radar
+- How the key is made and kept, how X-ray reads a launch, the API: https://slatehood.xyz/docs
+- Full source code of the site and engine: https://github.com/slatehood/slatehood
+- Live chain reads use public Robinhood Chain RPCs (publicnode, drpc, daybreak); the explorer is https://robinhoodchain.blockscout.com
+
+Provided as it is. No roadmap.
+
+## Links
+Website https://slatehood.xyz · App https://slatehood.xyz/app · Token https://slatehood.xyz/token · Source https://github.com/slatehood/slatehood
+X https://x.com/slatehood · Telegram channel https://t.me/slatehood · Telegram chat https://t.me/slatehoodchat

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent · Lead · Slatehood</title>
+<meta name="description" content="Make and run your agent: an AI agent with its own wallet on Robinhood Chain. Rules, signed receipts, Launch X-ray, Watch, Autopilot, swap and a voice.">
+<meta property="og:title" content="Slatehood app · your agent">
+<meta property="og:description" content="An AI agent with its own wallet on Robinhood Chain: rules, receipts, X-ray, Watch, swap, voice.">
+<meta property="og:url" content="https://slatehood.xyz/app">
+<link rel="canonical" href="https://slatehood.xyz/app">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2BE0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ptmono.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slatehood">
+<meta property="og:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=f8f2de44ec">
+<link rel="stylesheet" href="/assets/css/slate.css?v=b274d01634">
+<script src="/config.js?v=f00f2f7204"></script>
+<script src="/assets/js/redirect.js?v=c1cd30c58e"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/app.css?v=00d8489039">
+<link rel="stylesheet" href="/assets/css/v-agent.css?v=4c0c5260cf">
+<link rel="stylesheet" href="/assets/css/v-ask.css?v=c10a200c96">
+<link rel="stylesheet" href="/assets/css/v-xray.css?v=f92945d96f">
+<link rel="stylesheet" href="/assets/css/v-app.css?v=10a088100c">
+<link rel="stylesheet" href="/assets/css/v-auto.css?v=7a392ee127">
+<link rel="stylesheet" href="/assets/css/app-slate.css?v=47dc296add">
+<link rel="stylesheet" href="/assets/css/shield.css?v=58d63e1313">
+</head>
+<body class="bx gx k-app" data-view="agent">
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<div class="s-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="s-nav" id="nav">
+  <nav class="s-nav__soc" aria-label="Social"><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+  <a class="s-nav__logo" href="/" aria-label="Slatehood home"><img src="/assets/img/wordmark.svg?v=25827110f9" alt="Slatehood" width="170" height="70"></a>
+  <nav class="s-nav__pages" aria-label="Main"><ul class="s-nav__list k-nav__list">
+    <li class="s-nav__pg"><a href="/app">app</a></li>
+    <li class="s-nav__pg"><a href="/agents">agents</a></li>
+    <li class="s-nav__pg"><a href="/verify">verify</a></li>
+    <li class="s-nav__pg"><a href="/token">token</a></li>
+    <li class="s-nav__pg"><a href="/docs">docs</a></li>
+    <li class="s-nav__w"><a class="s-nav__btn" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="s-nav__w s-nav__acct" data-acct hidden><a class="s-nav__btn s-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="s-nav__btn" type="button" data-logout>logout</button></li>
+    <li class="s-nav__menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app <small>lead</small></a></li>
+    <li><a href="/agents">agents <small>credits</small></a></li>
+    <li><a href="/verify">verify <small>playback</small></a></li>
+    <li><a href="/token">token <small>crew pass</small></a></li>
+    <li><a href="/docs">docs <small>call sheet</small></a></li>
+    <li><a href="/radar">radar <small>casting</small></a></li>
+    <li><a href="/stats">stats</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your slate log. times in utc.</p><a class="k-chip" href="/app#account" data-connect>connect</a><a class="k-chip" href="/docs#keys">where the key lives</a></div>
+</div>
+<!-- @/nav -->
+<aside class="gx-side" aria-label="App">
+  <nav class="gx-nav" aria-label="App sections">
+    <p class="gx-grp">workspace</p>
+      <a class="gx-row" href="#agent" data-nav="agent"><span>agent</span><small>lead</small></a>
+      <a class="gx-row" href="#ask" data-nav="ask"><span>ask</span><small>prompter</small></a>
+      <a class="gx-row" href="#xray" data-nav="xray"><span>x-ray</span><small>screen test</small></a>
+      <a class="gx-row" href="#auto" data-nav="auto"><span>autopilot</span><small>rolling</small></a>
+      <a class="gx-row" href="#watch" data-nav="watch"><span>watch</span><small>monitor</small></a>
+      <a class="gx-row" href="#swap" data-nav="swap"><span>swap</span><small>cut</small></a>
+    <p class="gx-grp">record</p>
+      <a class="gx-row" href="/verify"><span>verify</span><small>playback</small></a>
+      <a class="gx-row" href="/agents"><span>public agents</span><small>credits</small></a>
+      <a class="gx-row" href="/radar"><span>radar</span><small>casting</small></a>
+      <a class="gx-row" href="/docs"><span>docs</span><small>call sheet</small></a>
+    <p class="gx-grp">account</p>
+      <a class="gx-row" href="#account" data-nav="account"><span>holder pass</span><small>crew pass</small></a>
+      <a class="gx-row" href="/token"><span>token</span><small>$slatehood</small></a>
+  </nav>
+  <div class="gx-side__foot">
+    <span class="gx-badge">self-custody</span>
+    <p class="gx-note">agent keys are made and kept in this browser. slatehood never holds funds. times in utc.</p>
+  </div>
+</aside>
+<div class="gx-shell">
+<header class="gx-top">
+  <p class="gx-crumb"><a href="/">slatehood</a><i aria-hidden="true">/</i><b data-crumb>Agent</b><span data-crumb-code>· Lead</span></p>
+  <div class="gx-top__r">
+    <span class="gx-chain" title="Robinhood Chain, chain id 4663"><i></i>robinhood chain</span>
+    <span class="gx-tick" data-tick="eth" title="ETH in USD (LI.FI token list)" hidden>eth <b>–</b></span>
+    <span class="gx-tick" data-tick="block" title="Latest Robinhood Chain block" hidden>block <b>–</b></span>
+  </div>
+</header>
+
+<main class="bx-main" id="main">
+  <div class="bx-banner" data-wrongnet hidden><span><b>Wrong network.</b> Your wallet is on another chain. Funding your agent, swaps and the holder pass use Robinhood Chain (chain id 4663).</span><button class="g-btn g-btn--green g-btn--sm" type="button" data-switch>Switch network</button></div>
+  <div class="bx-banner bx-banner--soft" data-noprov hidden><span><b>Wallet not attached.</b> We remember your address, but this browser's wallet is locked or not sharing it. Reconnect to sign or swap.</span><button class="g-btn g-btn--sm" type="button" data-reconnect>Reconnect</button></div>
+  <div class="bx-banner bx-banner--example" data-example hidden><span><b>EXAMPLE data.</b> The Slatehood engine is not reachable from this preview, so answers that need it show example data.</span></div>
+
+  <header class="gx-ph">
+    <h1 class="gx-ph__t"><span data-ph-name>Agent</span><i aria-hidden="true">·</i><em data-ph-code>Lead</em></h1>
+    <p class="gx-ph__lead" data-ph-lead>Your agent is an AI with its own wallet. Its key is made and sealed in this browser and never leaves it. It moves funds only under your rules and signs a receipt for everything it does.</p>
+  </header>
+
+  <section class="bx-view" id="v-agent" data-v="agent" aria-label="Your agent" hidden></section>
+  <section class="bx-view" id="v-ask" data-v="ask" aria-label="Ask your agent" hidden></section>
+  <section class="bx-view" id="v-xray" data-v="xray" aria-label="Launch X-ray" hidden></section>
+  <section class="bx-view" id="v-auto" data-v="auto" aria-label="Autopilot" hidden></section>
+  <section class="bx-view" id="v-watch" data-v="watch" aria-label="Watch" hidden></section>
+  <section class="bx-view" id="v-swap" data-v="swap" aria-label="Swap" hidden></section>
+  <section class="bx-view" id="v-account" data-v="account" aria-label="Holder pass" hidden></section>
+</main>
+<footer class="gx-foot"><span>© <span data-year>2026</span> slatehood · provided as it is</span><span>robinhood chain · chain id 4663 · times in utc</span></footer>
+</div>
+
+<nav class="bx-dock" aria-label="App sections">
+  <a href="#agent" data-nav="agent"><span>agent</span></a>
+  <a href="#ask" data-nav="ask"><span>ask</span></a>
+  <a href="#xray" data-nav="xray"><span>x-ray</span></a>
+  <a href="#auto" data-nav="auto"><span>rolling</span></a>
+  <a href="#watch" data-nav="watch"><span>watch</span></a>
+  <a href="#swap" data-nav="swap"><span>swap</span></a>
+  <a href="#account" data-nav="account"><span>crew</span></a>
+</nav>
+
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=b37e593dd6" defer></script>
+<!-- @/scripts -->
+<script src="/assets/data/stocks.js?v=63b9da32f9" defer></script>
+<script src="/vendor/noble.js?v=40c140273d" defer></script>
+<script src="/assets/js/app-util.js?v=599a91469e" defer></script>
+<script src="/assets/js/wallet.js?v=e2d587fbd2" defer></script>
+<script src="/assets/js/auth.js?v=69edef68ec" defer></script>
+<script src="/assets/js/app-chain.js?v=23aa228d79" defer></script>
+<script src="/assets/js/app-chart.js?v=7d70d28ee7" defer></script>
+<script src="/assets/js/share.js?v=aca4672c9c" defer></script>
+<script src="/assets/js/lib/agent-key.js?v=6997a23ef3" defer></script>
+<script src="/assets/js/lib/xray.js?v=b95595f3d0" defer></script>
+<script src="/assets/js/app-shield.js?v=a3c7414325" defer></script>
+<script src="/assets/js/app-agent.js?v=67ae8ac353" defer></script>
+<script src="/assets/js/app-ask.js?v=e2d7387dfc" defer></script>
+<script src="/assets/js/app-xray.js?v=604bdfc2f6" defer></script>
+<script src="/assets/js/app-watch.js?v=d53ebd8df7" defer></script>
+<script src="/assets/js/app-auto.js?v=8a09ee1465" defer></script>
+<script src="/assets/js/app-swap.js?v=da73886216" defer></script>
+<script src="/assets/js/app-tg.js?v=564002a928" defer></script>
+<script src="/assets/js/app-account.js?v=35f0415016" defer></script>
+<script src="/assets/js/app.js?v=d0597cb9c2" defer></script>
+</body>
+</html>

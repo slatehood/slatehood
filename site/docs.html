@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>docs · call sheet · how Slatehood works</title>
+<meta name="description" content="How an agent's key is made and kept, how rules and receipts work, how Launch X-ray reads a token on Robinhood Chain, what the AI sees, the API and the limits.">
+<meta property="og:title" content="Slatehood docs">
+<meta property="og:description" content="Where the key lives, rules, receipts, Launch X-ray, Watch, Ask, the API.">
+<meta property="og:url" content="https://slatehood.xyz/docs">
+<link rel="canonical" href="https://slatehood.xyz/docs">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2BE0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ptmono.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slatehood">
+<meta property="og:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=f8f2de44ec">
+<link rel="stylesheet" href="/assets/css/slate.css?v=b274d01634">
+<script src="/config.js?v=f00f2f7204"></script>
+<script src="/assets/js/redirect.js?v=c1cd30c58e"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/docs.css?v=b4eb77a008">
+<link rel="stylesheet" href="/assets/css/pages.css?v=198f8cbd21">
+<link rel="stylesheet" href="/assets/css/pages-slate.css?v=af2f2eae27">
+</head>
+<body class="sy-page g-page k-page s-docs">
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<div class="s-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="s-nav" id="nav">
+  <nav class="s-nav__soc" aria-label="Social"><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+  <a class="s-nav__logo" href="/" aria-label="Slatehood home"><img src="/assets/img/wordmark.svg?v=25827110f9" alt="Slatehood" width="170" height="70"></a>
+  <nav class="s-nav__pages" aria-label="Main"><ul class="s-nav__list k-nav__list">
+    <li class="s-nav__pg"><a href="/app">app</a></li>
+    <li class="s-nav__pg"><a href="/agents">agents</a></li>
+    <li class="s-nav__pg"><a href="/verify">verify</a></li>
+    <li class="s-nav__pg"><a href="/token">token</a></li>
+    <li class="s-nav__pg"><a href="/docs">docs</a></li>
+    <li class="s-nav__w"><a class="s-nav__btn" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="s-nav__w s-nav__acct" data-acct hidden><a class="s-nav__btn s-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="s-nav__btn" type="button" data-logout>logout</button></li>
+    <li class="s-nav__menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app <small>lead</small></a></li>
+    <li><a href="/agents">agents <small>credits</small></a></li>
+    <li><a href="/verify">verify <small>playback</small></a></li>
+    <li><a href="/token">token <small>crew pass</small></a></li>
+    <li><a href="/docs">docs <small>call sheet</small></a></li>
+    <li><a href="/radar">radar <small>casting</small></a></li>
+    <li><a href="/stats">stats</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your slate log. times in utc.</p><a class="k-chip" href="/app#account" data-connect>connect</a><a class="k-chip" href="/docs#keys">where the key lives</a></div>
+</div>
+<!-- @/nav -->
+<main id="main">
+<section class="s-hero s-blue" aria-labelledby="dc-t">
+  <p class="s-hero__k"><span>(call sheet) · docs</span><span>how an agent works · times in utc</span></p>
+  <h1 class="s-hero__t" id="dc-t" data-hero><span>call</span><span>sheet</span></h1>
+  <p class="s-hero__p" data-hero>a slatehood agent is an ai with its own wallet on robinhood chain (chain id 4663). its key is made in your browser and never leaves it, it spends only inside the rules you sign, it screen-tests pons launches from the chain itself, and it signs an eip-191 receipt for every move that anyone can check at /verify. this call sheet explains exactly where the key lives, what the agent can and cannot do, and how to check everything it says. everything here works today and is provided as it is.</p>
+  <div class="s-hero__act"><a class="tkt" href="#keys"><span class="tkt__s">live</span><span class="tkt__b">where the key lives</span><span class="tkt__s">pons</span></a></div>
+  <div class="s-hero__links"><a class="k-chip" href="#start">what slatehood is</a><a class="k-chip" href="#receipts">slate log</a><a class="k-chip" href="#shield">rug shield</a><a class="k-chip" href="#api">api</a></div>
+  <div class="s-ratios" aria-hidden="true"><span>2.76:1</span><span>2.39:1</span><span>2:1</span><span>1.66:1</span><span>1.19:1</span><span>1.33:1</span><span>1:1</span></div>
+</section>
+<div class="docs">
+  <div class="docs__grid">
+    <aside class="dside" aria-label="Docs sections">
+      <div class="dside__group">Basics</div>
+      <a href="#start">What Slatehood is</a>
+      <a href="#log">Build log</a>
+      <a href="#keys">Where the key lives</a>
+      <a href="#rules">Rules</a>
+      <a href="#receipts">Receipts</a>
+      <div class="dside__group">Tools</div>
+      <a href="#xray">Launch X-ray</a>
+      <a href="#shield">Rug Shield</a>
+      <a href="#watch">Watch</a>
+      <a href="#ask">Ask your agent</a>
+      <a href="#swap">Swap</a>
+      <div class="dside__group">More</div>
+      <a href="#pass">Holder pass</a>
+      <a href="#telegram">Agent on Telegram</a>
+      <a href="#api">API</a>
+      <a href="#safety">Stay safe</a>
+      <a href="#credits">Credits</a>
+    </aside>
+
+    <article class="art" id="art">
+      <details class="dmenu">
+        <summary>Docs sections</summary>
+        <nav aria-label="Docs sections (mobile)">
+          <a href="#start">What Slatehood is</a><a href="#log">Build log</a><a href="#keys">Where the key lives</a><a href="#rules">Rules</a><a href="#receipts">Receipts</a><a href="#xray">Launch X-ray</a><a href="#shield">Rug Shield</a><a href="#watch">Watch</a><a href="#ask">Ask</a><a href="#swap">Swap</a><a href="#pass">Holder pass</a><a href="#telegram">Telegram</a><a href="#api">API</a><a href="#safety">Stay safe</a><a href="#credits">Credits</a>
+        </nav>
+      </details>
+
+      <section id="start">
+        <h2>What Slatehood <em>is</em></h2>
+        <p>Slatehood gives every visitor an <b>agent</b>: a self-custody wallet created in the browser, a set of spending rules, a signed log of everything it does, and tools that read Robinhood Chain for you. The AI part answers questions from the data your browser gathered. It never holds your key and never starts a payment by itself.</p>
+        <p>Everything here works today. Slatehood is provided as it is; there is no roadmap.</p>
+      </section>
+
+      <section id="log">
+        <h2>Build <em>log</em></h2>
+        <p>What has shipped, with the date (UTC). Every line is live and can be checked on this site.</p>
+        <ul class="blog">
+          <li><b>7 Dec 2026</b> · Slatehood is built with everything below working: the agent wallet (key made and sealed in the browser with PBKDF2-SHA256 600k + AES-256-GCM; fund, send, withdraw all, export, delete, sealed backup); rules (daily cap, per-action cap, allow-list, checked before every spend); receipts signed with EIP-191 and checked at <a href="/verify">/verify</a>, including the transaction a receipt names; Launch X-ray from Robinhood Chain's own Transfer logs; Watch (new blocks every 30 seconds); Ask with one read-only tool and a voice; <a href="/app#auto">Autopilot</a> in paper mode, plus a live mode on the coin's own Pons curve inside the agent's rules; Swap through LI.FI; the holder pass; <a href="/radar">the casting board (radar)</a>; <a href="/agents">public agent profiles</a>; a REST API and a read-only MCP server (balance, tx, token, plans, stats).</li>
+        </ul>
+        <p>Slatehood is provided as it is: this log lists what exists, not what might come.</p>
+      </section>
+
+      <section id="keys">
+        <h2>Where the <em>key lives</em></h2>
+        <ul>
+          <li><b>Made here.</b> The private key comes from <code>crypto.getRandomValues</code> in your browser and is checked against the secp256k1 curve order.</li>
+          <li><b>Sealed with your passphrase.</b> WebCrypto PBKDF2-SHA256 with 600,000 rounds turns your passphrase into an AES-256-GCM key (random salt and IV; the agent's address is bound to the ciphertext). Only the sealed blob is stored, in this browser's local storage.</li>
+          <li><b>Never sent.</b> Neither the key nor the passphrase is sent to Slatehood or anyone else. Transactions are signed in the page and only the signed transaction goes to a public Robinhood Chain node.</li>
+          <li><b>Unlocked only while you use it.</b> Unlocking keeps the key in memory until you lock it, reload the page, or leave it 15 minutes without activity. Back it up as a sealed file or export the key.</li>
+          <li><b>Yours to take.</b> Export the key after typing the passphrase again, or delete the agent from this device. Lose both the passphrase and the export and the funds cannot be recovered by anyone.</li>
+        </ul>
+      </section>
+
+      <section id="rules">
+        <h2><em>Rules</em></h2>
+        <p>Rules are stored with the sealed key and checked before every spend:</p>
+        <ul>
+          <li><b>Daily cap</b>: the most ETH the agent may send in any 24 hours (counted from its own log on this device).</li>
+          <li><b>Per-action cap</b>: the most ETH in one send.</li>
+          <li><b>Allow-list</b>: when switched on, the agent sends only to the addresses on it.</li>
+        </ul>
+        <p>A send that breaks a rule is refused with the reason in plain words. Withdrawing everything to the owner (the wallet connected when the agent was made) is always allowed.</p>
+      </section>
+
+      <section id="receipts">
+        <h2><em>Receipts</em></h2>
+        <p>Every action (funds arriving, a send, a withdrawal, a rule change, an X-ray signed with the agent, a buy refused by Rug Shield) produces a receipt:</p>
+        <pre><code>{"agent":"0x…","at":"2026-12-04T09:41:07.000Z","data":{…},"kind":"send","v":1}</code></pre>
+        <p>The text that is signed is the canonical JSON of <code>{v, agent, kind, data, at}</code>: keys sorted, no spaces. It is signed with the agent's key as an EIP-191 <code>personal_sign</code> message. To check one yourself with any Ethereum library:</p>
+        <pre><code>import { recoverMessageAddress } from 'viem';
+const signer = await recoverMessageAddress({ message: canonicalJson, signature });
+signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that agent</code></pre>
+        <p>Or paste it on <a href="/verify">/verify</a>, which also checks any transaction the receipt names against Robinhood Chain.</p>
+      </section>
+
+      <section id="xray">
+        <h2>Launch <em>X-ray</em></h2>
+        <p>X-ray replays a token's start straight from Robinhood Chain:</p>
+        <ul>
+          <li>name, symbol, decimals and supply from the token contract;</li>
+          <li>the creation block, found by checking at which block the contract code first exists;</li>
+          <li>Transfer logs from creation onward, read in windows of 2,000 blocks from public RPC nodes (about the first hour by default; "Scan deeper" reads more);</li>
+          <li>the mint receiver (usually the launch curve), who bought in the first seconds and what share of supply that was, the first transfer to a pool and the time it took, the number of buyers before it, and the top holders over the scanned range.</li>
+        </ul>
+        <p>Every address and transaction links to the explorer, and every number says what it measures. X-ray reports what happened; it does not call a token good or bad.</p>
+      </section>
+
+      <section id="shield">
+        <h2>Rug <em>Shield</em></h2>
+        <p>Rug Shield turns what X-ray reads into rules your agent checks before it buys a launch: a Swap into a token contract, and every Autopilot buy, paper or live. It refuses launches that break the rules you set. It does not judge a token, and a launch that passes is not a pick.</p>
+        <p>Set the rules in <a href="/app#agent/rules">Agent → Rules → Rug Shield</a>. Each one has its own switch and limit. The defaults:</p>
+        <ul>
+          <li><b>Creator holding</b> at most 10%: the share of the supply the creator's wallet holds now.</li>
+          <li><b>Early-buyer cluster</b> at most 20%: the share of the supply that left the launch curve in the first 2 seconds, creation block included (X-ray's first number).</li>
+          <li><b>Creator tax</b> at most 5%: the fee the creator takes on every trade, as Pons reports it for the coin.</li>
+          <li><b>Holders</b> at least 10: the explorer's holder count now.</li>
+          <li><b>Top 10 holders</b> at most 40%: the ten biggest holders together, with the curve, the pool and burn addresses left out, as X-ray counts them.</li>
+          <li><b>Token age</b> at least 10 minutes: off by default.</li>
+        </ul>
+        <p>The facts come from the same reads as X-ray (Transfer logs, balances now, the explorer's holders) plus the coin's Pons record for the tax and the launch time. When Pons shows a coin went straight to its pool in the launch transaction, the contract that holds that supply is counted as the pool and left out of the early-buyer and top-10 numbers.</p>
+        <p><b>Could not verify.</b> When a fact behind a rule that is on cannot be read (nodes not answering, no holder count), the buy is refused as "could not verify". A switch in the panel lets those buys through instead.</p>
+        <p><b>Receipts.</b> The shield rules are signed together with your spend rules in the same <code>rules</code> receipt. Every refusal is a <code>shield</code> receipt signed by your agent with the rule, your limit and the measured value:</p>
+        <pre><code>REFUSED buy of $EXAMPLE 0x1234…abcd: creator holds 31.2% (your limit 10%)</code></pre>
+        <p>Refusals show in the agent's log and receipts, and <a href="/verify">/verify</a> checks them like any other receipt. If the agent is locked, the buy is still refused and the receipt is signed at the next unlock. Without an agent in this browser the default rules apply and nothing is signed.</p>
+        <p>Every X-ray read ends with "Your shield": would allow or would refuse, and which rules fail. On <a href="/radar">the casting board (radar)</a> each launch has a Shield badge that checks it against the default rules when you press it. ETH, USDG and the listed stock tokens are not launches and skip the shield.</p>
+      </section>
+
+      <section id="watch">
+        <h2><em>Watch</em></h2>
+        <p>Add wallets or tokens to watch. While the tab is open, your agent reads the new blocks every 30 seconds and shows ETH balance changes and token transfers in and out, with an optional voice line or browser notification. Nothing runs when the tab is closed. The list is stored in this browser only.</p>
+      </section>
+
+      <section id="ask">
+        <h2>Ask your <em>agent</em></h2>
+        <p>Questions go to an AI model on Cloudflare Workers AI together with the data your browser gathered (your agent's state, the connected wallet, the last X-ray, the Watch feed). The model is told to answer only from that data. When it needs more, it asks for one tool (X-ray, a balance, a transaction), the page runs it on Robinhood Chain and shows which one was used. Answers can be read out loud.</p>
+        <p>Limits per day (reset at 00:00 UTC): Free 15, Holder 60, Pro 200 questions. Voice uses a shared daily budget; when it runs out, your browser’s own voice reads the answer.</p>
+      </section>
+
+      <section id="swap">
+        <h2><em>Swap</em></h2>
+        <p>Swaps run from your connected wallet using LI.FI routes on Robinhood Chain. You see the route, the amount out and the fees before your wallet asks you to confirm.</p>
+      </section>
+
+      <section id="pass">
+        <h2>Holder <em>pass</em></h2>
+        <p>Your tier is your connected wallet's $SLATEHOOD balance, read on chain when you use a feature: Free 0, Holder 1,000,000+, Pro 5,000,000+. Nothing is staked or locked and holding pays nothing out. Until the token exists everyone has the free limits. See <a href="/token">/token</a>.</p>
+      </section>
+
+      <section id="telegram">
+        <h2>Agent on <em>Telegram</em></h2>
+        <p>Holders can get their agent's alerts as a private message from the Slatehood Telegram bot (its handle is shown in the app when you connect Telegram): Watch events, Autopilot trades and buys that Rug Shield refused. Open the <a href="/app#account">Holder pass</a> tab of the app, press <b>Connect Telegram</b> with your agent unlocked, then press Start in the bot. Anyone can link; alerts go out while the account holds the Holder pass (1,000,000+ $SLATEHOOD).</p>
+        <ul>
+          <li><b>The link.</b> Your agent signs one <code>telegram</code> receipt naming your account and a small alert key made in this browser. That gives a one-time code (10 minutes, single use) for the bot's Start link. The alert key only signs alert requests: it holds nothing and never leaves the browser.</li>
+          <li><b>The checks.</b> Every alert is signed, must come from the linked agent, be less than 2 minutes old and new. An identical alert within 60 seconds is sent once, and at most 30 an hour go out per agent. Alerts come from your open app tab: nothing runs when it is closed.</li>
+          <li><b>In the bot</b> (private chat): <code>/myagent</code> shows your agent's address, ETH balance, tier and last alerts; <code>/alerts on</code> or <code>/alerts off</code>; <code>/unlink</code> removes the link (so does Unlink in the app).</li>
+          <li>The bot never asks for a seed phrase or a key and never writes first: it only answers chats that pressed Start.</li>
+        </ul>
+      </section>
+
+      <section id="api">
+        <h2><em>API</em></h2>
+        <p>The engine answers under <code>https://slatehood.xyz/api</code>:</p>
+        <ul>
+          <li><code>GET /api/health</code>: is the engine up.</li>
+          <li><code>POST /api/auth/nonce</code>, <code>POST /api/auth/verify</code>: sign in with a wallet signature (no transaction).</li>
+          <li><code>GET /api/me</code>: your tier and today's usage.</li>
+          <li><code>POST /api/ask</code>: ask with <code>{ question, context }</code>.</li>
+          <li><code>POST /api/tts</code>: read a short text out loud (audio/mpeg).</li>
+          <li><code>GET /api/stats</code>: public counters.</li>
+          <li><code>GET /api/tier/&lt;address&gt;</code>: the holder pass of any address.</li>
+          <li><code>POST /api/tg/code</code>, <code>/status</code>, <code>/notify</code>, <code>/unlink</code>: Agent on Telegram (signed by your agent and its alert key, see <a href="#telegram">above</a>).</li>
+        </ul>
+        <p><b>MCP.</b> <code>https://slatehood.xyz/mcp</code> is a read-only MCP server (Streamable HTTP) with five tools: <code>balance</code>, <code>tx</code>, <code>token</code>, <code>plans</code> and <code>stats</code>. Add it to any MCP client as a remote server.</p>
+      </section>
+
+      <section id="safety">
+        <h2>Stay <em>safe</em></h2>
+        <ul>
+          <li>Slatehood never asks for your wallet's seed phrase or private key. Only your agent's own key exists here, and only in your browser.</li>
+          <li>Keep only working amounts in an agent. Export its key and keep it offline.</li>
+          <li>On this site the contract address appears only in the hero of slatehood.xyz. Officially it is published only there and in the official links listed on <a href="/token#links">/token</a>.</li>
+        </ul>
+      </section>
+
+      <section id="credits">
+        <h2><em>Credits</em></h2>
+        <p>Fonts: Aspekta and JetBrains Mono (both SIL OFL). Animation: GSAP (no-charge license). Chain reads: public Robinhood Chain RPC nodes and Blockscout. AI: Llama 3.3 70B and Llama 3.1 8B on Cloudflare Workers AI; the voice is Deepgram Aura on Workers AI. Visit counts: Cloudflare Web Analytics (no cookies).</p>
+      </section>
+    </article>
+  </div>
+</div>
+<section class="s-cta s-blue" aria-label="open the app">
+  <p class="s-cta__t">take one</p>
+  <p class="s-cta__p">everything on this sheet works today in the app.</p>
+  <a class="tkt" href="/app"><span class="tkt__s">live</span><span class="tkt__b">open the app</span><span class="tkt__s">pons</span></a>
+  <div class="s-ratios" aria-hidden="true"><span>2.76:1</span><span>2.39:1</span><span>2:1</span><span>1.66:1</span><span>1.19:1</span><span>1.33:1</span><span>1:1</span></div>
+</section>
+</main>
+<!-- @footer -->
+<footer class="s-foot" id="foot">
+  <div class="s-foot__in">
+    <a class="s-foot__mark" href="/" aria-label="Slatehood home"><span class="s-foot__box"><img src="/assets/img/mark.svg?v=cdc00548b8" alt="" width="56" height="56"></span><span>slatehood<br>robinhood chain &middot; utc</span></a>
+    <div class="s-foot__cols">
+      <p class="s-foot__intro">your agent, your rules, your slate log. keys are born in your browser and never leave it. funds are never held by us.</p>
+      <nav class="s-foot__col" aria-label="App"><h3>app</h3><a href="/app#agent">lead <i>· your agent</i></a><a href="/app#ask">prompter <i>· ask</i></a><a href="/app#xray">screen test <i>· x-ray</i></a><a href="/app#auto">rolling <i>· autopilot</i></a><a href="/app#watch">monitor <i>· watch</i></a><a href="/app#swap">cut <i>· swap</i></a><a href="/app#account">crew pass <i>· holder pass</i></a></nav>
+      <nav class="s-foot__col" aria-label="Record"><h3>record</h3><a href="/verify">playback <i>· verify</i></a><a href="/agents">credits <i>· public agents</i></a><a href="/radar">casting <i>· radar</i></a><a href="/stats">stats <i>· live</i></a><a href="/docs#receipts">slate log <i>· receipts</i></a></nav>
+      <nav class="s-foot__col" aria-label="Learn"><h3>learn</h3><a href="/docs">call sheet <i>· docs</i></a><a href="/docs#keys">where the key lives</a><a href="/docs#api">api</a><a href="/token">$slatehood</a><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+    </div>
+    <p class="s-foot__roll" aria-label="Let's roll">let's<br>roll</p>
+    <div class="s-foot__credit"><span>&copy; <span data-year>2026</span> slatehood</span><span>times in utc</span></div>
+    <div class="s-foot__base"><span>built on</span><b>robinhood chain &middot; pons &middot; blockscout &middot; eip-191 &middot; cloudflare workers ai</b><span>slatehood &middot; robinhood chain &middot; utc</span></div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=b37e593dd6" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/docs.js?v=654e0d87b9" defer></script>
+</body>
+</html>

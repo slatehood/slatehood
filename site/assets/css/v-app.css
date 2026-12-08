@@ -1,0 +1,64 @@
+/* SLATEHOOD app shell over app.css: ink header, pixel brand, mono nav with a lime underline, dock on mobile. */
+.bx { --t0: #F8F3C6; --t1: rgba(248, 243, 198, .86); --t2: #A3A08A; --disp: var(--display); --mo: var(--mono); }
+.bx-top { background: rgba(10, 10, 10, .92) !important; }
+.bx-brand span b { font-family: var(--pix); font-weight: 400; color: var(--sig); }
+.bx-paper { border-radius: 12px !important; }
+.bx-paper i { background: var(--sig) !important; }
+.bx-nav a { font-family: var(--mono); font-size: 12px !important; letter-spacing: -.01em; text-transform: none; }
+.bx-nav a.is-on::after { background: var(--sig) !important; height: 2px !important; }
+.bx-dock { background: rgba(10, 10, 10, .98) !important; }
+.bx-dock a span { font-family: var(--mono); font-size: 10px; letter-spacing: -.01em; text-transform: none; }
+.bx-dock a.is-on svg { color: var(--sig) !important; }
+.bx-main { max-width: 1320px; }
+
+/* #account — holder pass */
+.acc-head { padding: 8px 0 6px; }
+.acc-k { font-family: var(--mono); font-size: 11px; letter-spacing: -.01em; color: var(--sig); margin: 0 0 8px; }
+.acc-t { font-size: clamp(30px, 4vw, 46px); font-weight: 600; letter-spacing: -.04em; margin: 0 0 10px; }
+.acc-sub { color: var(--on-2); max-width: 640px; line-height: 1.65; }
+.acc-card { padding: 18px 20px; display: grid; gap: 10px; }
+.acc-row { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.acc-row span { color: var(--on-3); font-family: var(--mono); font-size: 12px; letter-spacing: -.01em; text-transform: none; }
+.acc-pass { font-family: var(--pix); font-weight: 400; color: var(--sig); font-size: 20px; }
+.acc-note { margin: 0; color: var(--on-2); font-size: 14px; line-height: 1.6; }
+.acc-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.acc-tiers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line-2); background: rgba(17, 17, 17, .82); }
+.acc-tier { padding: 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.acc-tier:last-child { border-right: 0; }
+.acc-tier__n { font-family: var(--mono); font-size: 11px; letter-spacing: -.01em; text-transform: none; color: var(--on-3); }
+.acc-tier__n i { color: var(--sig); font-style: normal; }
+.acc-tier b { font-family: var(--pix); font-weight: 400; font-size: 22px; color: var(--cream); }
+.acc-tier small { color: var(--on-3); font-size: 12px; }
+.acc-tier ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; color: var(--on-2); font-size: 13.5px; }
+.acc-tier.is-on { background: rgba(248, 243, 198, .06); box-shadow: inset 0 2px 0 var(--sig); }
+.acc-tier.is-on b { color: var(--sig); }
+@media (max-width: 760px) { .acc-tiers { grid-template-columns: 1fr; } .acc-tier { border-right: 0; border-bottom: 1px solid var(--line); } }
+.bx-bg__glow { background: radial-gradient(60% 50% at 85% 0%, rgba(245, 226, 122, .1), transparent 70%) !important; }
+.bx-bg__grid { opacity: .35 !important; }
+.acc-card > .bx-btn { justify-self: start; }
+
+/* #account · Agent on Telegram card (app-tg.js). The pass area and the card slot are layout-transparent: their cards keep the view's gap. */
+#v-account > [data-pass], #v-account > .tg-slot { display: contents; }
+.tg-card { gap: 12px; }
+.tg-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.tg-ic { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--o-line2); color: var(--o-t); }
+.tg-ic svg { width: 19px; height: 19px; margin-left: -2px; }
+.tg-hd { min-width: 0; }
+.tg-k { margin: 0; font-family: var(--o-sans); font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: var(--o-t); }
+.tg-sub { margin: 2px 0 0; font-size: 14px; letter-spacing: -.01em; color: var(--o-t3); overflow-wrap: anywhere; }
+.tg-st { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--o-line2); font-size: 13px; font-weight: 600; letter-spacing: -.01em; color: var(--o-t2); white-space: nowrap; }
+.tg-st i { width: 7px; height: 7px; border-radius: 50%; background: var(--o-t4); }
+.tg-st.is-on { color: var(--o-t); border: 1px solid transparent; background: linear-gradient(var(--o-bg2), var(--o-bg2)) padding-box, var(--o-iri) border-box; }
+.tg-st.is-on i { background: var(--o-live); box-shadow: 0 0 8px rgba(59, 227, 106, .6); }
+.tg-card .acc-row b { min-width: 0; text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+.tg-code { display: grid; gap: 12px; padding: 16px; border-radius: 12px; border: 1px dashed var(--o-line2); }
+.tg-code .acc-btns { margin-top: 0; }
+.tg-fine { margin: 0; font-size: 13px; line-height: 1.55; letter-spacing: -.01em; color: var(--o-t3); }
+.tg-fine code { font-size: 12px; color: var(--o-t2); overflow-wrap: anywhere; }
+.tg-err { margin: 0; font-size: 14px; line-height: 1.5; color: var(--o-err); }
+@media (max-width: 560px) {
+  .tg-head { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 10px; align-items: center; }
+  .tg-st { grid-column: 2; justify-self: start; margin-left: 0; }
+  .tg-card .acc-row { flex-wrap: wrap; gap: 2px 12px; }
+  .tg-card .acc-row b { text-align: left; }
+}

@@ -1,0 +1,107 @@
+/* SLATEHOOD — Rug Shield (app-shield.js): the rules panel in Lead → Rules, the "Your shield" card in Screen test, the Cut gate, the
+   verdict pills on /radar and the refusal view on /verify. Slate look (slate.css flattens every radius and shadow): near-black page,
+   cream type, hairline rows, square boxes. Error red only for "would refuse". */
+
+/* ---------- verdict pill (shared) ---------- */
+.sh-verdict { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px; border-radius: 999px; font-family: var(--o-sans); font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; color: var(--o-t); border: 1px solid var(--o-line2); background: transparent; }
+.sh-verdict svg { width: 14px; height: 14px; flex: none; }
+.sh-verdict.is-allow { border: 1.5px solid transparent; background: linear-gradient(var(--o-bg2), var(--o-bg2)) padding-box, var(--o-iri) border-box; }
+.sh-verdict.is-refuse { color: var(--o-err); border-color: rgba(255, 107, 107, .55); }
+.sh-verdict.is-wait { color: var(--o-t3); }
+.sh-verdict.is-off { color: var(--o-t3); }
+
+/* ---------- Agent → Rules: the Rug Shield panel ---------- */
+.sh-panel { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--o-line); }
+.sh-panel__h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sh-panel__h h3 { display: inline-flex; align-items: center; gap: 10px; margin: 0; }
+.sh-panel__h h3 svg { width: 18px; height: 18px; color: var(--o-t); }
+.sh-count { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: -.01em; color: var(--o-t); white-space: nowrap;
+  border: 1.5px solid transparent; background: linear-gradient(var(--o-bg2), var(--o-bg2)) padding-box, var(--o-iri) border-box; }
+.sh-panel > .sy-p { margin: 10px 0 4px; max-width: 70ch; }
+.sh-rules { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--o-line); }
+.sh-rules li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--o-line); }
+.sh-rules__t { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sh-rules__t b { font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: var(--o-t); }
+.sh-rules__t small { font-size: 13px; line-height: 1.45; color: var(--o-t3); }
+.sh-rules li:not(.is-on) .sh-rules__t b { color: var(--o-t2); }
+.sh-lim { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--o-t3); white-space: nowrap; }
+.sh-lim .bx-in { width: 92px; height: 40px; padding: 0 12px; text-align: right; }
+.sh-lim em { font-style: normal; min-width: 52px; color: var(--o-t2); }
+.sh-rules li:not(.is-on) .sh-lim { opacity: .5; }
+.sh-unv { margin-top: 16px !important; }
+
+/* switch: a track with a white ring when on */
+.sh-sw { position: relative; display: inline-block; width: 44px; height: 26px; cursor: pointer; }
+.sh-sw input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.sh-sw i { position: absolute; inset: 0; border-radius: 999px; border: 1px solid var(--o-line2); background: #0E0E0E; transition: border-color var(--o-press), background-color var(--o-press); }
+.sh-sw i::after { content: ''; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--o-t3); transition: transform .22s var(--o-ease), background-color var(--o-press); }
+.sh-sw input:checked + i { border: 1.5px solid transparent; background: linear-gradient(#0E0E0E, #0E0E0E) padding-box, var(--o-iri) border-box; }
+.sh-sw input:checked + i::after { transform: translateX(18px); background: #F8F3C6; top: 3.5px; }
+.sh-sw input:focus-visible + i { outline: 2px solid #A58BFF; outline-offset: 2px; }
+.sh-sw input:disabled { cursor: not-allowed; }
+.sh-sw input:disabled + i { opacity: .55; }
+
+/* ---------- X-ray: "Your shield" card ---------- */
+.sh-xr .xr-sec-h { align-items: center; }
+.sh-xr__lead { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--o-t3); max-width: 80ch; }
+.sh-xr__lead b { color: var(--o-t); font-weight: 600; }
+.sh-xr__lead a { color: var(--o-t); }
+.sh-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--o-line); }
+.sh-list li { display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(0, 2fr) 132px; gap: 6px 16px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--o-line); font-size: 14px; }
+.sh-list li > b { font-weight: 600; color: var(--o-t); letter-spacing: -.02em; }
+.sh-list li > span { color: var(--o-t2); min-width: 0; }
+.sh-list li > em { justify-self: end; font-style: normal; font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--o-line2); color: var(--o-t2); }
+.sh-list li.is-bad > em { color: var(--o-err); border-color: rgba(255, 107, 107, .5); }
+.sh-list li.is-bad > span { color: var(--o-t); }
+.sh-list li.is-unk > em { color: var(--o-warn); border-color: rgba(245, 226, 122, .45); }
+.sh-list li.is-off { opacity: .5; }
+.sh-xr__act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+.sh-xr__note { display: flex; gap: 8px; margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--o-t3); }
+.sh-xr__note svg { width: 14px; height: 14px; flex: none; margin-top: 3px; }
+
+/* ---------- Swap: the gate ---------- */
+.sh-gate { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 14px 16px; border: 1px solid var(--o-line2); border-radius: 16px; background: var(--o-bg2); }
+.sh-gate__h { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sh-gate__h b { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; letter-spacing: -.02em; }
+.sh-gate__h b svg { width: 16px; height: 16px; }
+.sh-gate p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--o-t2); }
+.sh-gate ul { list-style: none; margin: 0; padding: 0; }
+.sh-gate li { padding: 6px 0; border-top: 1px solid var(--o-line); font-size: 13.5px; line-height: 1.45; color: var(--o-t); }
+.sh-gate.is-refuse { border-color: rgba(255, 107, 107, .45); }
+.sh-gate a { color: var(--o-t); }
+.bx-tl--x i { font-style: normal; font-size: 11px; font-weight: 700; }
+
+/* ---------- Agent log + receipts ---------- */
+.sy-tag--shield { color: var(--o-err); border-color: rgba(255, 107, 107, .45); }
+@media (min-width: 1181px) { .sy-grid2 + .sy-facts ol { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* ---------- /radar: compact verdict pill in "Launch facts" ---------- */
+.rd-sh { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px/1 var(--o-sans); letter-spacing: -.01em; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--o-line2); background: transparent; color: var(--o-t2); white-space: nowrap; cursor: pointer; text-decoration: none; }
+.rd-sh svg { width: 12px; height: 12px; flex: none; }
+.rd-sh:hover { border-color: #F8F3C6; color: var(--o-t); }
+.rd-sh.is-allow { color: var(--o-t); border: 1px solid transparent; background: linear-gradient(var(--o-bg2), var(--o-bg2)) padding-box, var(--o-iri) border-box; }
+.rd-sh.is-refuse { color: var(--o-err); border-color: rgba(255, 107, 107, .5); }
+.rd-sh.is-wait { color: var(--o-t3); cursor: progress; }
+.rd-sh.is-wait i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; border-right-color: transparent; animation: sh-spin .8s linear infinite; }
+@keyframes sh-spin { to { transform: rotate(360deg); } }
+
+/* ---------- /verify: a refusal in plain rows ---------- */
+.sh-vtext { margin: 0; padding: 12px 14px; border: 1px solid rgba(255, 107, 107, .4); border-radius: 12px; font-size: 14px; line-height: 1.5; color: var(--o-t); }
+.sh-vlist { list-style: none; margin: 0; padding: 0; }
+.sh-vlist li { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 0; border-bottom: 1px solid var(--o-line); font-size: 13.5px; }
+.sh-vlist li:last-child { border-bottom: 0; }
+.sh-vlist li b { font-weight: 600; color: var(--o-t); min-width: 150px; }
+.sh-vlist li span { color: var(--o-t2); }
+.sh-vlist li.is-bad span { color: var(--o-t); }
+.sh-vlist li.is-off { opacity: .55; }
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .sh-rules li { grid-template-columns: 46px minmax(0, 1fr); gap: 10px 12px; }
+  .sh-lim { grid-column: 2; }
+  .sh-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sh-list li > em { grid-column: 2; grid-row: 1; }
+  .sh-list li > span { grid-column: 1 / -1; grid-row: 2; }
+  .sh-panel__h { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .rd-sh.is-wait i { animation: none; } .sh-sw i::after { transition: none; } }

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stats · $SLATEHOOD on the way to migration · Slatehood</title>
+<meta name="description" content="Live from Pons and the Robinhood Chain explorer: how far $SLATEHOOD is on its bonding curve toward the 4.2 ETH migration, trades, holders, creator fees and burns. Every number links to its source.">
+<meta property="og:title" content="$SLATEHOOD · live stats">
+<meta property="og:description" content="Curve progress toward migration, trades, holders, creator fees and burns, live from Pons and the explorer.">
+<meta property="og:url" content="https://slatehood.xyz/stats">
+<link rel="canonical" href="https://slatehood.xyz/stats">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2BE0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ptmono.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slatehood">
+<meta property="og:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=f8f2de44ec">
+<link rel="stylesheet" href="/assets/css/slate.css?v=b274d01634">
+<script src="/config.js?v=f00f2f7204"></script>
+<script src="/assets/js/redirect.js?v=c1cd30c58e"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/pages.css?v=198f8cbd21">
+<link rel="stylesheet" href="/assets/css/pages-slate.css?v=af2f2eae27">
+</head>
+<body class="sy-page g-page k-page">
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<div class="s-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="s-nav" id="nav">
+  <nav class="s-nav__soc" aria-label="Social"><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+  <a class="s-nav__logo" href="/" aria-label="Slatehood home"><img src="/assets/img/wordmark.svg?v=25827110f9" alt="Slatehood" width="170" height="70"></a>
+  <nav class="s-nav__pages" aria-label="Main"><ul class="s-nav__list k-nav__list">
+    <li class="s-nav__pg"><a href="/app">app</a></li>
+    <li class="s-nav__pg"><a href="/agents">agents</a></li>
+    <li class="s-nav__pg"><a href="/verify">verify</a></li>
+    <li class="s-nav__pg"><a href="/token">token</a></li>
+    <li class="s-nav__pg"><a href="/docs">docs</a></li>
+    <li class="s-nav__w"><a class="s-nav__btn" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="s-nav__w s-nav__acct" data-acct hidden><a class="s-nav__btn s-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="s-nav__btn" type="button" data-logout>logout</button></li>
+    <li class="s-nav__menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app <small>lead</small></a></li>
+    <li><a href="/agents">agents <small>credits</small></a></li>
+    <li><a href="/verify">verify <small>playback</small></a></li>
+    <li><a href="/token">token <small>crew pass</small></a></li>
+    <li><a href="/docs">docs <small>call sheet</small></a></li>
+    <li><a href="/radar">radar <small>casting</small></a></li>
+    <li><a href="/stats">stats</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your slate log. times in utc.</p><a class="k-chip" href="/app#account" data-connect>connect</a><a class="k-chip" href="/docs#keys">where the key lives</a></div>
+</div>
+<!-- @/nav -->
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    
+  </defs>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<main id="main">
+<section class="s-hero s-blue" aria-labelledby="st-t">
+  <p class="s-hero__k"><span>(live from pons) · stats</span><span>$slatehood · the road to migration</span></p>
+  <h1 class="s-hero__t" id="st-t" data-hero><span>on the</span><span>curve</span></h1>
+  <p class="s-hero__p" data-hero>live from pons and the robinhood chain explorer. when the curve has raised 4.2 eth, pons migrates the coin to a uniswap v4 pool on robinhood chain. nobody at slatehood can speed this up or hold it back. every number below links to where it comes from.</p>
+  <div class="s-hero__act"><a class="tkt" href="#curve"><span class="tkt__s">live</span><span class="tkt__b">read the curve</span><span class="tkt__s">pons</span></a><a class="tkt" href="#" data-link="pons" hidden><span class="tkt__s">live</span><span class="tkt__b">buy on pons</span><span class="tkt__s">pons</span></a></div>
+  <div class="s-hero__links"><a class="k-chip" href="/token#wallets">team wallets and burns</a><a class="k-chip" href="/token#pass">holder pass</a></div>
+  <div class="s-ratios" aria-hidden="true"><span>2.76:1</span><span>2.39:1</span><span>2:1</span><span>1.66:1</span><span>1.19:1</span><span>1.33:1</span><span>1:1</span></div>
+</section>
+<section class="k-sec" id="curve" aria-labelledby="st-c">
+  <div class="k-sec__h"><span class="k-sec__n">01</span><h2 class="k-sec__t" id="st-c">bonding curve <em data-st="stage">loading…</em></h2></div>
+  <div class="k-sec__body">
+    <div class="k-curve">
+      <div class="k-curve__top"><b class="k-curve__pct" data-st="pct">–</b><span data-st="raised">– of 4.2 ETH raised</span></div>
+      <div class="k-curve__bar"><i data-st="bar"></i></div>
+      <span data-st="left"></span>
+    </div>
+    <div class="tk-facts" style="margin-top:4rem">
+      <div class="tk-fact"><span>market cap</span><b data-st="mc">–</b></div>
+      <div class="tk-fact"><span>price</span><b data-st="price">–</b></div>
+      <div class="tk-fact"><span>trades</span><b data-st="trades">–</b></div>
+      <div class="tk-fact"><span>holders</span><b data-st="holders">–</b></div>
+      <div class="tk-fact"><span>volume</span><b data-st="vol">–</b></div>
+      <div class="tk-fact"><span>creator fees earned</span><b data-st="fees">–</b></div>
+      <div class="tk-fact"><span>creator tax</span><b data-st="tax">–</b></div>
+      <div class="tk-fact"><span>burned so far</span><b data-st="burned">–</b></div>
+    </div>
+    <p class="k-note"><span data-st="at">Reading Pons…</span> · sources: <a data-st-src="pons" href="#">Pons launch data</a> · <a data-st-src="earnings" href="#">creator earnings</a> · <a data-st-src="holders" href="#">explorer holder count</a> · <a href="/api/pons/stats">this page as JSON</a></p>
+  </div>
+</section>
+
+<section class="k-sec s-blue" aria-labelledby="st-how">
+  <div class="k-sec__h"><span class="k-sec__n">02</span><h2 class="k-sec__t" id="st-how">how migration <em>works on pons</em></h2>
+    <p class="k-sec__p">Every buy on the Pons bonding curve adds ETH to the curve. When the curve holds 4.2 ETH, Pons graduates the coin: its liquidity moves to a Uniswap v4 pool on Robinhood Chain and trading continues there. The curve, the threshold and every trade are public on Pons.</p></div>
+  <div class="k-sec__body">
+    <ul class="wl-list">
+      <li><b>creator fees</b> · Pons pays its creator tax on curve trades to the creator wallet listed on <a href="/token#wallets">/token</a>.</li>
+      <li><b>burns</b> · every burn is listed on <a href="/token#burns">/token</a> with its transaction.</li>
+      <li><b>what the coin unlocks</b> · more daily questions to your agent and more watch slots: <a href="/token#pass">holder pass</a>.</li>
+    </ul>
+  </div>
+</section>
+<section class="s-cta s-blue" aria-label="open the app">
+  <p class="s-cta__t">take one</p>
+  <p class="s-cta__p">the agent, the receipts and the tools work today on the free limits.</p>
+  <a class="tkt" href="/app"><span class="tkt__s">live</span><span class="tkt__b">open the app</span><span class="tkt__s">pons</span></a>
+  <div class="s-ratios" aria-hidden="true"><span>2.76:1</span><span>2.39:1</span><span>2:1</span><span>1.66:1</span><span>1.19:1</span><span>1.33:1</span><span>1:1</span></div>
+</section>
+</main>
+<!-- @footer -->
+<footer class="s-foot" id="foot">
+  <div class="s-foot__in">
+    <a class="s-foot__mark" href="/" aria-label="Slatehood home"><span class="s-foot__box"><img src="/assets/img/mark.svg?v=cdc00548b8" alt="" width="56" height="56"></span><span>slatehood<br>robinhood chain &middot; utc</span></a>
+    <div class="s-foot__cols">
+      <p class="s-foot__intro">your agent, your rules, your slate log. keys are born in your browser and never leave it. funds are never held by us.</p>
+      <nav class="s-foot__col" aria-label="App"><h3>app</h3><a href="/app#agent">lead <i>· your agent</i></a><a href="/app#ask">prompter <i>· ask</i></a><a href="/app#xray">screen test <i>· x-ray</i></a><a href="/app#auto">rolling <i>· autopilot</i></a><a href="/app#watch">monitor <i>· watch</i></a><a href="/app#swap">cut <i>· swap</i></a><a href="/app#account">crew pass <i>· holder pass</i></a></nav>
+      <nav class="s-foot__col" aria-label="Record"><h3>record</h3><a href="/verify">playback <i>· verify</i></a><a href="/agents">credits <i>· public agents</i></a><a href="/radar">casting <i>· radar</i></a><a href="/stats">stats <i>· live</i></a><a href="/docs#receipts">slate log <i>· receipts</i></a></nav>
+      <nav class="s-foot__col" aria-label="Learn"><h3>learn</h3><a href="/docs">call sheet <i>· docs</i></a><a href="/docs#keys">where the key lives</a><a href="/docs#api">api</a><a href="/token">$slatehood</a><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+    </div>
+    <p class="s-foot__roll" aria-label="Let's roll">let's<br>roll</p>
+    <div class="s-foot__credit"><span>&copy; <span data-year>2026</span> slatehood</span><span>times in utc</span></div>
+    <div class="s-foot__base"><span>built on</span><b>robinhood chain &middot; pons &middot; blockscout &middot; eip-191 &middot; cloudflare workers ai</b><span>slatehood &middot; robinhood chain &middot; utc</span></div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=b37e593dd6" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/docs.js?v=654e0d87b9" defer></script>
+<script type="module" src="/assets/js/stats-page.js?v=773e222cc8"></script>
+</body>
+</html>

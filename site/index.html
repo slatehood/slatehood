@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slatehood · an AI agent with its own key on Robinhood Chain. Every move on the slate.</title>
+<meta name="description" content="Slatehood gives an AI agent its own wallet on Robinhood Chain. The key is born in your browser and never leaves it, the agent spends only inside the rules you set, Rug Shield screen-tests every Pons launch before it buys, and every move and every refusal gets a signed receipt anyone can play back.">
+<meta property="og:title" content="Slatehood · every move on the slate">
+<meta property="og:description" content="An AI agent with its own key on Robinhood Chain. Spends only inside your rules. Screen-tests every Pons launch. A signed receipt for every move.">
+<meta property="og:url" content="https://slatehood.xyz/">
+<link rel="canonical" href="https://slatehood.xyz/">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A2BE0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ptmono.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Slatehood">
+<meta property="og:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://slatehood.xyz/assets/img/og-slate-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=f8f2de44ec">
+<link rel="stylesheet" href="/assets/css/slate.css?v=b274d01634">
+<script src="/config.js?v=f00f2f7204"></script>
+<script src="/assets/js/redirect.js?v=c1cd30c58e"></script>
+<!-- @/head -->
+<link rel="preload" href="/assets/img/wordmark.svg?v=25827110f9" as="image">
+<link rel="stylesheet" href="/assets/css/home-slate.css?v=36d4ec8358">
+</head>
+<body class="home hs-page" data-smooth>
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<div class="s-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<header class="s-nav" id="nav">
+  <nav class="s-nav__soc" aria-label="Social"><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+  <a class="s-nav__logo" href="/" aria-label="Slatehood home"><img src="/assets/img/wordmark.svg?v=25827110f9" alt="Slatehood" width="170" height="70"></a>
+  <nav class="s-nav__pages" aria-label="Main"><ul class="s-nav__list k-nav__list">
+    <li class="s-nav__pg"><a href="/app">app</a></li>
+    <li class="s-nav__pg"><a href="/agents">agents</a></li>
+    <li class="s-nav__pg"><a href="/verify">verify</a></li>
+    <li class="s-nav__pg"><a href="/token">token</a></li>
+    <li class="s-nav__pg"><a href="/docs">docs</a></li>
+    <li class="s-nav__w"><a class="s-nav__btn" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="s-nav__w s-nav__acct" data-acct hidden><a class="s-nav__btn s-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="s-nav__btn" type="button" data-logout>logout</button></li>
+    <li class="s-nav__menu"><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app <small>lead</small></a></li>
+    <li><a href="/agents">agents <small>credits</small></a></li>
+    <li><a href="/verify">verify <small>playback</small></a></li>
+    <li><a href="/token">token <small>crew pass</small></a></li>
+    <li><a href="/docs">docs <small>call sheet</small></a></li>
+    <li><a href="/radar">radar <small>casting</small></a></li>
+    <li><a href="/stats">stats</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your slate log. times in utc.</p><a class="k-chip" href="/app#account" data-connect>connect</a><a class="k-chip" href="/docs#keys">where the key lives</a></div>
+</div>
+<!-- @/nav -->
+
+<main id="main" class="hs">
+
+<!-- ============ 1. HERO: red loop, the giant wordmark (it docks into the header logo on scroll), ticket, CA (the ONLY place it lives), live tape ============ -->
+<section class="hs-hero" id="top" aria-labelledby="hs-t" data-hs-hero>
+  <div class="hs-hero__media" aria-hidden="true">
+    <video class="hs-v" muted loop playsinline autoplay preload="auto" poster="/assets/media/clapper.jpg" data-poster="/assets/media/clapper.jpg" data-poster-p="/assets/media/clapper-p.jpg" data-src="/assets/media/clapper.mp4" data-src-p="/assets/media/clapper-p.mp4" data-hero-v></video>
+  </div>
+  <h1 class="hs-sr" id="hs-t">Slatehood: an AI agent with its own key on Robinhood Chain. Every move on the slate.</h1>
+  <a class="hs-wm" href="#top" data-hs-wm aria-label="Slatehood, back to the top"><img src="/assets/img/wordmark.svg?v=25827110f9" alt="" width="4257" height="1750" decoding="sync" fetchpriority="high"></a>
+  <a class="hs-tk hs-hero__tk" href="#board" data-hs-to="board"><small>live</small><b>See live tape</b><small>pons</small></a>
+  <p class="hs-hero__p">An AI agent with its own key on Robinhood Chain. The key is born in your browser and never leaves it; the agent spends only inside the rules you set, screen-tests every Pons launch before it buys and signs a receipt for every move.</p>
+  <div class="hs-ca" data-ca>
+    <p class="hs-ca__soon ca-soon"><span class="ca-soon-t">ca · soon</span></p>
+    <p class="hs-ca__live ca-live" hidden><span class="hs-ca__k">CA</span><code class="hs-ca__a ca-addr"></code><button class="hs-ca__copy ca-copy" type="button" aria-label="copy the contract address"><span>copy</span></button></p>
+  </div>
+  <ol class="hs-ratios" aria-hidden="true"><li>2.76:1</li><li>2.39:1</li><li>2:1</li><li>1.66:1</li><li>1.19:1</li><li>1.33:1</li><li>1:1</li></ol>
+  <div class="hs-tape" data-hs-tape aria-label="live on pons">
+    <span class="hs-tape__k"><i class="hs-dot" aria-hidden="true"></i>live on pons<b data-hs-eth></b></span>
+    <div class="hs-tape__v"><div class="hs-tape__r" data-hs-tape-run data-still><span class="hs-tape__i">reading pons…</span></div></div>
+  </div>
+</section>
+
+<!-- ============ 2. NOW / SHOWING: blue, the 7 reels (hover or tap opens one: loop + title + a live readout) ============ -->
+<section class="hs-blue hs-show" id="showing" aria-labelledby="hs-show-t">
+  <div class="hs-show__head">
+    <h2 class="hs-split" id="hs-show-t"><span class="hs-split__a" data-reveal>Now</span><span class="hs-split__b" data-reveal>Showing</span></h2>
+    <p class="hs-show__p" data-reveal>Seven reels, one lead. What your agent reads before it moves, live from Pons and Robinhood Chain, and what it keeps after: a signed receipt for every move and every refusal.</p>
+    <ul class="hs-badges" aria-hidden="true">
+      <li class="hs-badge hs-badge--seal"><svg viewBox="0 0 120 120"><defs><path id="hs-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="33" fill="none" stroke="currentColor" stroke-width="1.2"/><text class="hs-badge__ring"><textPath href="#hs-ring" startOffset="0">SLATEHOOD · EVERY MOVE ON THE SLATE ·</textPath></text><image href="/assets/img/mark.svg?v=cdc00548b8" x="38" y="38" width="44" height="44"/></svg></li>
+      <li class="hs-badge hs-badge--box"><svg viewBox="0 0 132 56"><rect x=".8" y=".8" width="130.4" height="54.4" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="13" y="23" class="hs-badge__sp" textLength="104" lengthAdjust="spacing">SLATE</text><text x="13" y="44" class="hs-badge__sp" textLength="104" lengthAdjust="spacing">HOOD</text></svg></li>
+      <li class="hs-badge hs-badge--take"><svg viewBox="0 0 140 56"><text x="8" y="24" class="hs-badge__sp hs-badge__sp--s">SCENE 01</text><text x="22" y="44" class="hs-badge__sp hs-badge__sp--s">TAKE 01</text><path d="M118 6c14 8-2 38-40 44-24 4-44-2-46-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></li>
+      <li class="hs-badge hs-badge--chain"><svg viewBox="0 0 150 56"><text x="4" y="27" class="hs-badge__an">ROBINHOOD</text><text x="4" y="50" class="hs-badge__an">CHAIN</text><text x="84" y="38" class="hs-badge__mn">· PONS</text><text x="84" y="50" class="hs-badge__mn">· UTC</text></svg></li>
+    </ul>
+  </div>
+
+  <div class="hs-acc" data-hs-acc role="list" aria-label="seven reels">
+    <article class="hs-col" role="listitem" style="--w:133.6" data-reel="screen">
+      <a class="hs-col__a" href="#desk" data-hs-to="desk" aria-label="Screen test: paste any Pons CA, Rug Shield judges it before your agent buys">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/lens.jpg" data-poster-p="/assets/media/lens-p.jpg" data-src="/assets/media/lens.mp4" data-src-p="/assets/media/lens-p.mp4"></video></span>
+        <span class="hs-col__n">01</span><span class="hs-col__cat">(Rug Shield)</span>
+        <span class="hs-col__live" data-live="screen">paste a ca, six rules, one verdict.</span>
+        <span class="hs-col__t">Screen test</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:142.1" data-reel="newest">
+      <a class="hs-col__a" href="#board" data-hs-to="board" data-sort="newest" aria-label="Newest: the latest Pons launches, live">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/filmstrip.jpg" data-poster-p="/assets/media/filmstrip-p.jpg" data-src="/assets/media/filmstrip.mp4" data-src-p="/assets/media/filmstrip-p.mp4"></video></span>
+        <span class="hs-col__n">02</span><span class="hs-col__cat">(Casting)</span>
+        <span class="hs-col__live" data-live="newest">reading pons…</span>
+        <span class="hs-col__t">Newest</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:123.6" data-reel="progress">
+      <a class="hs-col__a" href="#board" data-hs-to="board" data-sort="progress" aria-label="Near graduation: the Pons launches closest to filling their curve, live">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/chair.jpg" data-poster-p="/assets/media/chair-p.jpg" data-src="/assets/media/chair.mp4" data-src-p="/assets/media/chair-p.mp4"></video></span>
+        <span class="hs-col__n">03</span><span class="hs-col__cat">(Casting)</span>
+        <span class="hs-col__live" data-live="progress">reading pons…</span>
+        <span class="hs-col__t">Near graduation</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:120" data-reel="volume">
+      <a class="hs-col__a" href="#board" data-hs-to="board" data-sort="volume" aria-label="Most traded: the Pons launches with the most volume, live">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/clapper.jpg" data-poster-p="/assets/media/clapper-p.jpg" data-src="/assets/media/clapper.mp4" data-src-p="/assets/media/clapper-p.mp4"></video></span>
+        <span class="hs-col__n">04</span><span class="hs-col__cat">(Casting)</span>
+        <span class="hs-col__live" data-live="volume">reading pons…</span>
+        <span class="hs-col__t">Most traded</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:52.9" data-reel="monitor">
+      <a class="hs-col__a" href="/app#watch" aria-label="Monitor: your agent watches dev wallets and tokens for you">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/crt.jpg" data-poster-p="/assets/media/crt-p.jpg" data-src="/assets/media/crt.mp4" data-src-p="/assets/media/crt-p.mp4"></video></span>
+        <span class="hs-col__n">05</span><span class="hs-col__cat">(Dev wallets)</span>
+        <span class="hs-col__live" data-live="monitor">reading pons…</span>
+        <span class="hs-col__t">Monitor</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:70.7" data-reel="rolling">
+      <a class="hs-col__a" href="/app#auto" aria-label="Rolling: autopilot buys only inside the rules you sign">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/reel.jpg" data-poster-p="/assets/media/reel-p.jpg" data-src="/assets/media/reel.mp4" data-src-p="/assets/media/reel-p.mp4"></video></span>
+        <span class="hs-col__n">06</span><span class="hs-col__cat">(Autopilot)</span>
+        <span class="hs-col__live" data-live="rolling">rug shield's default rules.</span>
+        <span class="hs-col__t">Rolling</span>
+      </a>
+    </article>
+    <article class="hs-col" role="listitem" style="--w:357.1" data-reel="log">
+      <a class="hs-col__a" href="/verify#r=eyJ2IjoxLCJhZ2VudCI6IjB4OGNGMzc3QzAxNjc5NkFkRDMyRjliZkRiZTVCQjUyNkE4NzQwNjU0ZSIsImtpbmQiOiJ4cmF5IiwiZGF0YSI6eyJjYSI6IjB4MGIyNzkwZDcyM2ZjODU1ZTNlMTY5YTkxNGFjMDY0MjEwOGE3OTJlYSIsInN1bW1hcnkiOiLwn5SsIFgtcmF5IMK3ICRISUxCRVJUIChIaWxiZXJ0IEFnZW50cylcbuKPsSBMYXVuY2hlZCBvbiBQb25zIDJoIDMwbSBhZ28gwrcgY3JlYXRvciAweDZkYzjigKYxY2NiXG7imqDvuI8gV2hpdGVsaXN0ZWQgd2FsbGV0cyBhdCBsYXVuY2g6IDNcbvCfkrggQ3JlYXRvciB0YXg6IDIlIMK3IGNyZWF0b3IgZmVlIGdvZXMgdG8gY3JlYXRvclxu8J-TiCBDdXJ2ZTogMTUuMSUgwrcgMC42MzUgb2YgNC4yMDAgRVRIXG7wn5OKIE1hcmtldCBjYXAgJDQuMksgwrcgMzY5IHRyYWRlcyDCtyB2b2x1bWUgJDE1LjZLXG7wn5GlIEhvbGRlcnMgNDIgwrcgdG9wIDEwIHdhbGxldHMgaG9sZCAxOS42JSAoY3VydmUgYW5kIGJ1cm4gZXhjbHVkZWQpIMK3IGNyZWF0b3IgaG9sZHMgMCUgbm93XG5cbkZhY3RzIGZyb20gUG9ucyBhbmQgdGhlIGV4cGxvcmVyLCBub3QgYSBwaWNrLiBUaGUgZnVsbCBibG9jay1ieS1ibG9jayByZXBsYXkgb2YgdGhlIGZpcnN0IGhvdXIgaXMgb25lIHRhcCBiZWxvdy4iLCJzeW1ib2wiOiJISUxCRVJUIn0sImF0IjoiMjAyNi0xMi0wNlQwMjoxODoxNC4yNzRaIiwic2lnIjoiMHhkMDk5NWQ4MzY5MTRkNDhkNzIzOGNkYWQxY2Y3NzBiYjYzMmFjZmFjOWE2NWY2YTg3ZWFiOGE1N2RmNmU2MDdkMjg0ZDM2YWI3ODE4NDg4ZGJmZDk3MmMyMjY4NGU5YzQ5MTZiZTY5NjAzMzZjMzkzMGNkZmEyNzEwZjBlYTQyNzFiIn0" data-receipt aria-label="Slate log: a real signed receipt, play it back at verify">
+        <span class="hs-col__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/seal.jpg" data-poster-p="/assets/media/seal-p.jpg" data-src="/assets/media/seal.mp4" data-src-p="/assets/media/seal-p.mp4"></video></span>
+        <span class="hs-col__n">07</span><span class="hs-col__cat">(Receipts)</span>
+        <span class="hs-col__live" data-live="log">a real receipt, signed in a browser by a test agent.</span>
+        <span class="hs-col__t">Slate log</span>
+      </a>
+    </article>
+  </div>
+
+  <div class="hs-show__foot">
+    <a class="hs-tk hs-show__tk" href="/app"><small>your</small><b>Open the app</b><small>agent</small></a>
+    <ol class="hs-ratios" aria-hidden="true"><li>2.76:1</li><li>2.39:1</li><li>2:1</li><li>1.66:1</li><li>1.19:1</li><li>1.33:1</li><li>1:1</li></ol>
+  </div>
+</section>
+
+<!-- ============ 3. THE DESK: paste any Pons CA (Rug Shield's default rules judge it here, no wallet), then the live board as framed cards ============ -->
+<section class="hs-blue hs-desk" id="desk" aria-labelledby="hs-desk-t">
+  <div class="hs-desk__head">
+    <p class="hs-lab" data-reveal><span>(Screen test)</span><span>no wallet, no sign-up</span></p>
+    <h2 class="hs-desk__t" id="hs-desk-t" data-reveal>Would my agent buy it?</h2>
+  </div>
+  <form class="hs-form kd-form" data-desk-form autocomplete="off" novalidate>
+    <label class="hs-sr" for="kd-in">a Pons token contract address</label>
+    <input class="hs-in kd-in" id="kd-in" name="ca" type="text" inputmode="text" spellcheck="false" autocapitalize="off" placeholder="paste a pons ca" maxlength="80" data-desk-in>
+    <button class="hs-tk hs-tk--solo kd-go" type="submit" data-desk-go>would my agent buy it?</button>
+  </form>
+  <p class="hs-try kd-try" data-desk-try><span>or try one live from pons:</span></p>
+  <div class="hs-stage kd-stage" data-desk-stage>
+    <div class="kd-log" data-desk-log hidden>
+      <p class="kd-pct" data-desk-pct aria-hidden="true">0%</p>
+      <ol class="kd-lines" data-desk-lines></ol>
+      <div class="kd-bar"><i data-desk-bar></i></div>
+    </div>
+    <p class="kd-err" data-desk-err hidden></p>
+    <div class="kd-out" data-desk-out hidden aria-live="polite">
+      <div class="kd-head">
+        <p class="kd-name"><span data-desk-name></span><small data-desk-ca></small></p>
+      </div>
+      <p class="kd-verdict" data-desk-verdict>allow</p>
+      <p class="kd-sub" data-desk-sub></p>
+      <ul class="kd-rows" data-desk-rows></ul>
+      <section class="kd-x kd-sky" data-desk-sky aria-label="holders now"></section>
+      <section class="kd-x kd-fm" data-desk-fm aria-label="the first minute"></section>
+      <ul class="kd-facts" data-desk-facts></ul>
+      <div class="kd-acts">
+        <a class="kh-btn" href="/app#xray" data-desk-full>full screen test, block by block</a>
+        <button class="kh-btn kh-btn--line" type="button" data-desk-copy>copy scan link</button>
+        <a class="kh-btn kh-btn--line" href="/app#auto" data-desk-rules>set your own rules</a>
+        <a class="kh-btn kh-btn--line" href="#" target="_blank" rel="noopener noreferrer" data-desk-pons>open on pons</a>
+        <a class="kh-btn kh-btn--line" href="#" target="_blank" rel="noopener noreferrer" data-desk-exp>blockscout</a>
+      </div>
+      <p class="kd-note">Read in your browser just now, straight from Robinhood Chain, the Pons API and Blockscout. These are Rug Shield's default rules; in the app you set your own, your agent checks them before every swap and every rolling buy, and a refusal becomes a signed receipt anyone can play back at /verify. Rug Shield refuses what breaks the rules; it does not pick tokens.</p>
+    </div>
+    <div class="kd-sweep" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
+  </div>
+
+  <div class="hs-board" id="board" data-hs-board>
+    <div class="hs-board__head">
+      <h2 class="hs-board__t" data-reveal>Pons right now</h2>
+      <div class="hs-tabs" role="group" aria-label="sort the board">
+        <button type="button" data-hs-sort="newest" aria-pressed="true">Newest</button>
+        <button type="button" data-hs-sort="progress" aria-pressed="false">Near graduation</button>
+        <button type="button" data-hs-sort="volume" aria-pressed="false">Most traded</button>
+        <button type="button" data-hs-sort="marketcap" aria-pressed="false">Biggest</button>
+      </div>
+    </div>
+    <ol class="hs-cards" data-hs-cards aria-live="polite"><li class="hs-cards__empty">reading pons…</li></ol>
+    <p class="hs-board__foot"><span data-hs-board-at>live from the pons api</span><span>tap a card to screen-test it · <a href="/radar">all launches</a></span></p>
+  </div>
+  <ol class="hs-ratios hs-ratios--flow" aria-hidden="true"><li>2.76:1</li><li>2.39:1</li><li>2:1</li><li>1.66:1</li><li>1.19:1</li><li>1.33:1</li><li>1:1</li></ol>
+</section>
+
+<!-- ============ 4. WHAT IT DOES: stacked sticky loops on black, title bottom-left, a mono line above, a small badge under ============ -->
+<section class="hs-acts" id="work" aria-label="what your agent does">
+  <article class="hs-act" id="lead">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/key.jpg" data-poster-p="/assets/media/key-p.jpg" data-src="/assets/media/key.mp4" data-src-p="/assets/media/key-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Your agent's own key. It is drawn in your browser, sealed there with AES-256-GCM under your passphrase after 600,000 rounds of PBKDF2, and never sent to us. No account, no deposit; funds are never held by us. <a href="/app#agent">Make your agent</a></p>
+      <h3 class="hs-act__t">Lead</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 01</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="shield">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/lens.jpg" data-poster-p="/assets/media/lens-p.jpg" data-src="/assets/media/lens.mp4" data-src-p="/assets/media/lens-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Six rules before every buy: creator holding, early-buyer cluster, creator tax, holders, top 10 holders and token age. Read straight from Robinhood Chain, Pons and Blockscout. A launch that breaks one is refused, and the refusal is signed. <a href="#desk" data-hs-to="desk">Screen-test one now</a></p>
+      <h3 class="hs-act__t">Rug Shield</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 02</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="rolling">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/reel.jpg" data-poster-p="/assets/media/reel-p.jpg" data-src="/assets/media/reel.mp4" data-src-p="/assets/media/reel-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Rules it can't break: a daily cap, a cap per action and an allow-list, signed by you. Rolling buys only inside them; a send that breaks one is refused and the log names the rule. <a href="/app#auto">Set your rules</a></p>
+      <h3 class="hs-act__t">Rolling</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 03</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="log">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/seal.jpg" data-poster-p="/assets/media/seal-p.jpg" data-src="/assets/media/seal.mp4" data-src-p="/assets/media/seal-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">A signed receipt for every move and every refusal: what it read, what it bought, what it refused and why, written as canonical JSON and signed with EIP-191 by the agent's own key. <a href="/docs#receipts">How a receipt is built</a></p>
+      <h3 class="hs-act__t">Slate log</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 04</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="playback">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/crt.jpg" data-poster-p="/assets/media/crt-p.jpg" data-src="/assets/media/crt.mp4" data-src-p="/assets/media/crt-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Paste any receipt at /verify and your own browser recomputes the signer and checks the transaction it names on Robinhood Chain. Nothing you paste is sent anywhere. <a href="/verify" data-hs-receipt>Play back a real receipt</a></p>
+      <h3 class="hs-act__t">Playback</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 05</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="source" data-hs-needs="github" hidden>
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/filmstrip.jpg" data-poster-p="/assets/media/filmstrip-p.jpg" data-src="/assets/media/filmstrip.mp4" data-src-p="/assets/media/filmstrip-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Every line of the site, the agent and Rug Shield is public on GitHub. Read it, run it, check that the key never leaves the page. <a href="#" data-link="github" hidden>Read the source</a></p>
+      <h3 class="hs-act__t">Source</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 06</span><span>Take 01</span></p>
+    </div>
+  </article>
+  <article class="hs-act" id="credits">
+    <div class="hs-act__media" aria-hidden="true"><video class="hs-v" muted loop playsinline preload="none" data-poster="/assets/media/chair.jpg" data-poster-p="/assets/media/chair-p.jpg" data-src="/assets/media/chair.mp4" data-src-p="/assets/media/chair-p.mp4"></video></div>
+    <div class="hs-act__c">
+      <p class="hs-act__p">Public agents, live: the agents their owners chose to show, each with its own address and its signed log. <a href="/agents">See the credits</a></p>
+      <h3 class="hs-act__t">Credits</h3>
+      <p class="hs-act__b" aria-hidden="true"><span>Scene 07</span><span>Take 01</span></p>
+    </div>
+  </article>
+</section>
+
+<!-- ============ 5. THE CREW: every dev/team wallet, its role and its sell rule (config.devWallets), listed before the CA goes live ============ -->
+<section class="hs-blue hs-crew" id="crew" aria-labelledby="hs-crew-t">
+  <h2 class="hs-crew__t" id="hs-crew-t"><span class="hs-crew__a" data-reveal>The</span><span class="hs-crew__b" data-reveal>Crew</span></h2>
+  <ul class="hs-crew__roles" data-hs-crew-roles><li class="is-on">Creator</li><li>Whitelist</li><li>Team</li></ul>
+  <div class="hs-crew__body" data-hs-crew>
+    <p class="hs-crew__soon">Listed here before the CA goes live.</p>
+    <p class="hs-crew__p">Every wallet the dev or the team holds, the creator wallet and any launch whitelist wallet, goes here and on /token with its role and its sell rule, before a CA shows. No wallet is left out.</p>
+  </div>
+  <figure class="hs-crew__fig" aria-hidden="true"><img src="/assets/img/mark.svg?v=cdc00548b8" alt="" width="120" height="120"><figcaption><span>Slatehood</span><span>Robinhood Chain · UTC</span></figcaption></figure>
+  <a class="hs-tk hs-crew__tk" href="/token"><small>the</small><b>Token page</b><small>rules</small></a>
+  <ol class="hs-ratios" aria-hidden="true"><li>2.76:1</li><li>2.39:1</li><li>2:1</li><li>1.66:1</li><li>1.19:1</li><li>1.33:1</li><li>1:1</li></ol>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="s-foot" id="foot">
+  <div class="s-foot__in">
+    <a class="s-foot__mark" href="/" aria-label="Slatehood home"><span class="s-foot__box"><img src="/assets/img/mark.svg?v=cdc00548b8" alt="" width="56" height="56"></span><span>slatehood<br>robinhood chain &middot; utc</span></a>
+    <div class="s-foot__cols">
+      <p class="s-foot__intro">your agent, your rules, your slate log. keys are born in your browser and never leave it. funds are never held by us.</p>
+      <nav class="s-foot__col" aria-label="App"><h3>app</h3><a href="/app#agent">lead <i>· your agent</i></a><a href="/app#ask">prompter <i>· ask</i></a><a href="/app#xray">screen test <i>· x-ray</i></a><a href="/app#auto">rolling <i>· autopilot</i></a><a href="/app#watch">monitor <i>· watch</i></a><a href="/app#swap">cut <i>· swap</i></a><a href="/app#account">crew pass <i>· holder pass</i></a></nav>
+      <nav class="s-foot__col" aria-label="Record"><h3>record</h3><a href="/verify">playback <i>· verify</i></a><a href="/agents">credits <i>· public agents</i></a><a href="/radar">casting <i>· radar</i></a><a href="/stats">stats <i>· live</i></a><a href="/docs#receipts">slate log <i>· receipts</i></a></nav>
+      <nav class="s-foot__col" aria-label="Learn"><h3>learn</h3><a href="/docs">call sheet <i>· docs</i></a><a href="/docs#keys">where the key lives</a><a href="/docs#api">api</a><a href="/token">$slatehood</a><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+    </div>
+    <p class="s-foot__roll" aria-label="Let's roll">let's<br>roll</p>
+    <div class="s-foot__credit"><span>&copy; <span data-year>2026</span> slatehood</span><span>times in utc</span></div>
+    <div class="s-foot__base"><span>built on</span><b>robinhood chain &middot; pons &middot; blockscout &middot; eip-191 &middot; cloudflare workers ai</b><span>slatehood &middot; robinhood chain &middot; utc</span></div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=b37e593dd6" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/lib/xray.js?v=b95595f3d0" defer></script>
+<script src="/assets/js/app-shield.js?v=a3c7414325" defer></script>
+<script src="/assets/js/home-desk.js?v=f0635bec24" defer></script>
+<script src="/assets/js/home-slate.js?v=04d56cbcb5" defer></script>
+</body>
+</html>
