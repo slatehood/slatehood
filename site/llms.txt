@@ -14,7 +14,7 @@ Agent on Telegram: anyone links their agent to the bot t.me/slatehood_bot from t
 
 Names on the site (film-set codenames, each next to the plain name): Agent = Lead, Ask = Prompter, Launch X-ray = Screen test, Launch Radar = Casting, Autopilot = Rolling, Watch = Monitor, Swap = Cut, Holder pass = Crew pass, Receipts = Slate log, Verify = Playback, Public agents = Credits, Docs = Call sheet; Rug Shield keeps its name.
 
-Token: $SLATEHOOD on Robinhood Chain, made on the Pons launchpad. Contract address: on the site only in the hero of https://slatehood.xyz (until it exists the hero says "CA coming soon"); officially published in three places only: that hero, the pinned post on X @slatehood and the Telegram channel t.me/slatehood.
+Token: $SLATEHOOD on Robinhood Chain, made on the Pons launchpad. Contract address: on the site only in the hero of https://slatehood.xyz (until it exists the hero says "CA coming soon"); officially published in two places only: that hero and the Telegram channel t.me/slatehood.
 Holder pass: read live from the connected wallet's balance (Free 0 · Holder 1,000,000+ · Pro 5,000,000+). Nothing staked or locked. No revenue share.
 Dev and team wallets: listed with their rules at https://slatehood.xyz/token#wallets before the CA goes live.
 
@@ -32,4 +32,4 @@ Provided as it is. No roadmap.
 
 ## Links
 Website https://slatehood.xyz · App https://slatehood.xyz/app · Token https://slatehood.xyz/token · Source https://github.com/slatehood/slatehood
-X https://x.com/slatehood · Telegram channel https://t.me/slatehood · Telegram chat https://t.me/slatehoodchat
+Telegram channel https://t.me/slatehood · Telegram chat https://t.me/slatehoodchat

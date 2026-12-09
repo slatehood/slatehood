@@ -17,9 +17,9 @@ window.SLATEHOOD = {
   contractAddress: '',
 
   // Launch time: shown only from launchAtFrom. UTC only.
-  launchAt: '',       // never a launch time on the site: empty = the hero says "ca · soon"
-  launchAtFrom: '',
-  caWatchFrom: '',    // optional ISO time (UTC): from here for 90 min, pages re-check this file every 3 s until the CA is set
+  launchAt: 'Launch today · 18:00 UTC',       // never a launch time on the site: empty = the hero says "ca · soon"
+  launchAtFrom: '2026-12-09T16:00:00Z',
+  caWatchFrom: '2026-12-09T17:50:00Z',    // optional ISO time (UTC): from here for 90 min, pages re-check this file every 3 s until the CA is set
 
   supply: '1,000,000,000',   // the fixed supply of every Pons coin
 
@@ -37,9 +37,9 @@ window.SLATEHOOD = {
   burns: [],
 
   links: {
-    x: '',          // https://x.com/<handle> (empty = hidden)
-    telegram: '',   // https://t.me/<channel> (empty = hidden)
-    github: '',     // public source code, https://github.com/<org>/<repo> (empty = hidden)
+    x: '',   // empty = hidden. 9 Dec: @Slatehoodxyz suspended (was https://x.com/Slatehoodxyz)
+    telegram: 'https://t.me/slatehood',   // https://t.me/<channel> (empty = hidden)
+    github: 'https://github.com/slatehood/slatehood',     // public source code, https://github.com/<org>/<repo> (empty = hidden)
     pons: '',       // empty = automatic: https://ponsfamily.com/launchpad/<CA> once the CA exists
   },
 
