@@ -238,7 +238,7 @@
   const laText = () => { const f = Date.parse(state.launchAtFrom || ''); return state.launchAt && (!f || Date.now() >= f) ? state.launchAt : ''; };
   function parseCfg(txt) {
     const pick = (k) => { const m = txt.match(new RegExp('(?:^|[\\s,{])' + k + "\\s*:\\s*(['\"])([^'\"]*)\\1", 'm')); return m ? m[2].trim() : null; };
-    return { ca: pick('contractAddress'), x: pick('x'), telegram: pick('telegram'), github: pick('github'), pons: pick('pons'), launchAt: pick('launchAt'), launchAtFrom: pick('launchAtFrom') };
+    return { ca: pick('contractAddress'), x: pick('x'), telegram: pick('telegram'), github: pick('github'), chat: pick('chat'), pons: pick('pons'), launchAt: pick('launchAt'), launchAtFrom: pick('launchAtFrom') };
   }
   function linkFor(kind) {
     const l = state.links || {};
@@ -274,7 +274,7 @@
       const r = await fetch('/config.js?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) return;
       const c = parseCfg(await r.text());
-      ['x', 'telegram', 'pons', 'github'].forEach((k) => { if (c[k] !== null) state.links[k] = c[k]; });
+      ['x', 'telegram', 'chat', 'pons', 'github'].forEach((k) => { if (c[k] !== null) state.links[k] = c[k]; });
       if (c.launchAt !== null) state.launchAt = c.launchAt;
       if (c.launchAtFrom !== null) state.launchAtFrom = c.launchAtFrom;
       applyCA(c.ca || '');
@@ -298,7 +298,7 @@
 
   /* ---------- coming soon dialog ---------- */
   function wireSoon() {
-    const names = { x: 'Our X account', telegram: 'Our Telegram channel', pons: 'Buying on Pons', github: 'Our public source code' };
+    const names = { x: 'Our X account', telegram: 'Our Telegram channel', chat: 'Our Telegram chat', pons: 'Buying on Pons', github: 'Our public source code' };
     let dlg = null;
     const close = () => { if (dlg) dlg.hidden = true; };
     D.addEventListener('click', (e) => {

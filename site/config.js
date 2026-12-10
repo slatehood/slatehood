@@ -38,7 +38,8 @@ window.SLATEHOOD = {
 
   links: {
     x: 'https://x.com/slatehood_xyz',   // 10 Dec: new X (old @Slatehoodxyz was suspended 9 Dec)
-    telegram: 'https://t.me/slatehood',   // https://t.me/<channel> (empty = hidden)
+    telegram: 'https://t.me/slatehood',   // https://t.me/<channel> (empty = hidden); 11 Dec: channel re-made (id 6010903913)
+    chat: 'https://t.me/slatehoodchat',   // Telegram community group (empty = hidden)
     github: 'https://github.com/slatehood/slatehood',     // public source code, https://github.com/<org>/<repo> (empty = hidden)
     pons: '',       // empty = automatic: https://ponsfamily.com/launchpad/<CA> once the CA exists
   },
