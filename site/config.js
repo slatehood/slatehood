@@ -38,7 +38,7 @@ window.SLATEHOOD = {
 
   links: {
     x: '',   // empty = hidden. 9 Dec: @Slatehoodxyz suspended (was https://x.com/Slatehoodxyz)
-    telegram: 'https://t.me/slatehood',   // https://t.me/<channel> (empty = hidden)
+    telegram: '',   // empty = hidden. 10 Dec: socials paused until the project resumes with a new X (was https://t.me/slatehood)
     github: 'https://github.com/slatehood/slatehood',     // public source code, https://github.com/<org>/<repo> (empty = hidden)
     pons: '',       // empty = automatic: https://ponsfamily.com/launchpad/<CA> once the CA exists
   },
